@@ -5,7 +5,7 @@ const pages = [
 ];
 
 function isCurrentPage(slug) {
-  return location.pathname.replaceAll('/', '') === slug;
+  return location.pathname.replaceAll('/', '') === slug
 }
 
 const Sidebar = {
@@ -15,7 +15,7 @@ const Sidebar = {
         {pages.map(({ name, slug }) => {
           path = `/${slug}`;
           return (
-            <li className={isCurrentPage(slug) ? 'active' : ''}>
+            <li class={isCurrentPage(slug) ? 'active' : ''}>
               <a href={path}>{name}</a>
             </li>
           );

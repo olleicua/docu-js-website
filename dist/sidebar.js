@@ -19,7 +19,7 @@ const Sidebar = {
     }) => {
       path = `/${slug}`;
       return docu.jsxEntity("li", {
-        className: isCurrentPage(slug) ? 'active' : ''
+        class: isCurrentPage(slug) ? 'active' : ''
       }, docu.jsxEntity("a", {
         href: path
       }, name));
