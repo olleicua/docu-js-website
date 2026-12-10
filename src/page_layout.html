@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang=en>
+
+  <head>
+    <title>Docu.js</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="/docu.min.js"></script>
+    <script src="/sidebar.js"></script>
+    <script src="/pages/{{PAGE_SLUG}}.js"></script>
+  </head>
+
+  <body>
+    <div id="sidebar"></div>
+    <div id="content"></div>
+    <script>
+      document.getElementById('sidebar').append(Sidebar.buildContent());
+      document.getElementById('content').append(Page.buildContent());
+    </script>
+  </body>
+
+</html>

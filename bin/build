@@ -1,0 +1,11 @@
+#!/usr/bin/env ruby
+
+require_relative '../../lib/build_utils.rb'
+
+build_pages indent_content_with_spaces: 4,
+            allow_empty_content: true,
+            pages: [
+              :index,
+              :tutorial,
+              :api,
+            ]

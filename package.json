@@ -1,0 +1,12 @@
+{
+  "name": "docu-js-website",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "npx docu src dist && cp -v $HOME/docu-js/dist/docu.js dist/docu.js && cp -v $HOME/docu-js/dist/docu.min.js dist/docu.min.js && bin/build"
+  },
+  "author": "antha",
+  "dependencies": {
+    "docu": "file:../../docu-js/docu-1.0.0.tgz"
+  }
+}
