@@ -1,28 +1,29 @@
 const pages = [{
   name: 'About',
-  slug: ''
+  path: '/'
 }, {
   name: 'Tutorial',
-  slug: 'tutorial'
+  path: '/tutorial'
 }, {
   name: 'API',
-  slug: 'api'
+  path: '/api'
 }];
-function isCurrentPage(slug) {
-  return location.pathname.replaceAll('/', '') === slug;
+function isCurrentPage(path) {
+  return location.pathname === path || location.pathname.replace(/\/$/, '') === path;
 }
 const Sidebar = {
   buildContent() {
-    return docu.jsxEntity("ul", null, pages.map(({
+    return docu.jsxEntity(docu.DocuFragment, null, docu.jsxEntity("h1", {
+      onClick: () => location.href = '/'
+    }, "Docu.js"), docu.jsxEntity("ul", null, pages.map(({
       name,
-      slug
+      path
     }) => {
-      path = `/${slug}`;
       return docu.jsxEntity("li", {
-        class: isCurrentPage(slug) ? 'active' : ''
+        class: isCurrentPage(path) ? 'active' : ''
       }, docu.jsxEntity("a", {
         href: path
       }, name));
-    }));
+    })));
   }
 };

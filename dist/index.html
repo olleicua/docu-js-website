@@ -6,7 +6,7 @@
 
     <link rel="stylesheet" href="/style.css">
 
-    <script src="/docu.min.js"></script>
+    <script src="/docu.js"></script>
     <script src="/sidebar.js"></script>
     <script src="/pages/index.js"></script>
   </head>
@@ -15,8 +15,14 @@
     <div id="sidebar"></div>
     <div id="content"></div>
     <script>
-      document.getElementById('sidebar').append(Sidebar.buildContent());
-      document.getElementById('content').append(Page.buildContent());
+      docu.append(
+        document.getElementById('sidebar'),
+        Sidebar.buildContent()
+      );
+      docu.append(
+        document.getElementById('content'),
+        Page.buildContent()
+      );
     </script>
   </body>
 

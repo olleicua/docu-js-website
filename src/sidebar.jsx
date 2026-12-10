@@ -1,26 +1,31 @@
 const pages = [
-  { name: 'About', slug: '' },
-  { name: 'Tutorial', slug: 'tutorial' },
-  { name: 'API', slug: 'api' },
+  { name: 'About', path: '/' },
+  { name: 'Tutorial', path: '/tutorial' },
+  { name: 'API', path: '/api' },
 ];
 
-function isCurrentPage(slug) {
-  return location.pathname.replaceAll('/', '') === slug
+function isCurrentPage(path) {
+  return (location.pathname === path ||
+          location.pathname.replace(/\/$/, '') === path);
 }
 
 const Sidebar = {
   buildContent() {
     return (
-      <ul>
-        {pages.map(({ name, slug }) => {
-          path = `/${slug}`;
-          return (
-            <li class={isCurrentPage(slug) ? 'active' : ''}>
+      <>
+        <h1 onClick={() => location.href = '/'}>
+          Docu.js
+        </h1>
+        <ul>
+          {pages.map(({ name, path }) => {
+            return (
+              <li class={isCurrentPage(path) ? 'active' : ''}>
               <a href={path}>{name}</a>
-            </li>
-          );
-        })}
-      </ul>
+              </li>
+            );
+          })}
+        </ul>
+      </>
     );
   }
 };
