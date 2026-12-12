@@ -19,7 +19,6 @@ function LiveExample({ code, ...attributes }) {
           code={currentCode}
           onUpdate={(code) => {
             currentCode = code;
-            console.log('code updated: ', code);
           }}
         />
       </div>

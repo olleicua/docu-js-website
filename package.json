@@ -8,6 +8,7 @@
   "author": "antha",
   "dependencies": {
     "codejar": "^5.0.0",
-    "docu": "file:../../docu-js/docu-1.0.0.tgz"
+    "docu": "file:../../docu-js/docu-1.0.0.tgz",
+    "prismjs": "^1.30.0"
   }
 }

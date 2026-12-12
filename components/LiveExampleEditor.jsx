@@ -1,16 +1,20 @@
 import { CodeJar } from 'codejar'
-import Prism from 'prismjs'
 
 function LiveExampleEditor({ onUpdate, code, ...attributes }) {
-  const $editor = <div {...attributes}>{code}</div>;
+  const $editor = (
+    <pre {...attributes}>
+      <code>{code}</code>
+    </pre>
+  );
 
   const jar = CodeJar($editor, (editor) => {
     editor.innerHTML = Prism.highlight(
       editor.textContent,
-      Prism.languages.js,
+      Prism.languages.jsx,
       'jsx',
     )
   });
+  jar.updateCode(code);
   jar.onUpdate(onUpdate);
 
   return $editor;
