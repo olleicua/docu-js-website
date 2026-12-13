@@ -1,3 +1,5 @@
+/* global styles */
+
 * {
   box-sizing: border-box;
 }
@@ -6,6 +8,8 @@ html, body {
   font-family: Arial, sans-serif;
   background: #334;
 }
+
+/* sidebar */
 
 #sidebar {
   position: fixed;
@@ -45,6 +49,8 @@ html, body {
   text-decoration: underline;
 }
 
+/* content */
+
 #content {
   position: fixed;
   top: 0;
@@ -52,4 +58,17 @@ html, body {
   bottom: 0;
   padding: 40px;
   color: #ccc;
+}
+
+/* live examples */
+
+.live-example {
+  margin: 40px auto;
+  width: 75%;
+  display: grid;
+  grid: 1fr 1fr;
+}
+
+.live-example .vertical-panel {
+  
 }

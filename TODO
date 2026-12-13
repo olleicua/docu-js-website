@@ -1,10 +1,15 @@
 - [ ] add styling
   - [x] basic
+  - [ ] style the widget
   - [ ] mobile
 - [ ] build demo widget
+  - [x] basic functionality
+  - [ ] view compiled source in a tab
 - [ ] add basic demo to about page
+  - [ ] use a better example
 - [ ] add description of what docu is to the home page
 - [ ] add install instructions to home page
 - [ ] generate API from code comments
 - [ ] write the tutorial
 - [ ] get feedback on the tutorial
+- [ ] copyedit source as it will be a form of documentation for people who need usecase examples

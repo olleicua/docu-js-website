@@ -505,29 +505,60 @@
     return $editor;
   }
 
+  var plugins = [
+  	[
+  		"@babel/plugin-transform-react-jsx",
+  		{
+  			runtime: "classic",
+  			pragma: "docu.jsxEntity",
+  			pragmaFrag: "docu.DocuFragment"
+  		}
+  	]
+  ];
+  var babelConfig = {
+  	plugins: plugins
+  };
+
+  const babelPlugins = babelConfig.plugins.map(p => {
+    const [name, opts] = Array.isArray(p) ? p : [p];
+    return [name.replace(/^@babel\/plugin-/, ''), opts];
+  });
+  function compileJSXCode(source) {
+    return Babel.transform(source, {
+      plugins: babelPlugins
+    }).code;
+  }
   function LiveExample({
     code,
     ...attributes
   }) {
+    const $iframe = docu.jsxEntity("iframe", {
+      class: "vertical-panel"
+    });
     let currentCode = code;
     return docu.jsxEntity("div", _extends({
       class: "live-example"
     }, attributes), docu.jsxEntity("div", {
-      class: "left-panel"
+      class: "vertical-panel"
     }, docu.jsxEntity("div", {
       class: "controls"
     }, docu.jsxEntity("button", {
       class: "run-button",
-      onClick: () => alert('TODO: implement me')
+      onClick: () => {
+        let content;
+        try {
+          const compiledJSCode = compileJSXCode(currentCode);
+          content = '<body><script src="/docu.min.js"><\/script>' + `<script>${compiledJSCode}<\/script></body>`;
+        } catch (err) {
+          content = `<body>${err}</body>`;
+        }
+        $iframe.srcdoc = content;
+      }
     }, "Compile and Run")), docu.jsxEntity(LiveExampleEditor, {
       class: "editor",
       code: currentCode,
-      onUpdate: code => {
-        currentCode = code;
-      }
-    })), docu.jsxEntity("iframe", {
-      class: "demo-frame"
-    }));
+      onUpdate: code => currentCode = code
+    })), $iframe);
   }
 
   const demoCode = "const $output = <p></p>;\n" + "const $button = (\n" + "  <button onClick={() => $output.textContent += 'click! '}>\n" + "    click me\n" + "  </button>\n" + ");\n" + "docu.append(document.body, $button);\n" + "docu.append(document.body, $output);";
