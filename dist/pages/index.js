@@ -499,6 +499,9 @@
     const $editor = docu.jsxEntity("pre", attributes, docu.jsxEntity("code", null, code));
     const jar = CodeJar($editor, editor => {
       editor.innerHTML = Prism.highlight(editor.textContent, Prism.languages.jsx, 'jsx');
+    }, {
+      tab: '  ',
+      addClosing: false
     });
     jar.updateCode(code);
     jar.onUpdate(onUpdate);
@@ -532,15 +535,11 @@
     code,
     ...attributes
   }) {
-    const $iframe = docu.jsxEntity("iframe", {
-      class: "vertical-panel"
-    });
+    const $iframe = docu.jsxEntity("iframe", null);
     let currentCode = code;
     return docu.jsxEntity("div", _extends({
       class: "live-example"
     }, attributes), docu.jsxEntity("div", {
-      class: "vertical-panel"
-    }, docu.jsxEntity("div", {
       class: "controls"
     }, docu.jsxEntity("button", {
       class: "run-button",
@@ -554,11 +553,11 @@
         }
         $iframe.srcdoc = content;
       }
-    }, "Compile and Run")), docu.jsxEntity(LiveExampleEditor, {
+    }, "Compile and Run \u25B6")), docu.jsxEntity(LiveExampleEditor, {
       class: "editor",
       code: currentCode,
       onUpdate: code => currentCode = code
-    })), $iframe);
+    }), $iframe);
   }
 
   const demoCode = "const $output = <p></p>;\n" + "const $button = (\n" + "  <button onClick={() => $output.textContent += 'click! '}>\n" + "    click me\n" + "  </button>\n" + ");\n" + "docu.append(document.body, $button);\n" + "docu.append(document.body, $output);";

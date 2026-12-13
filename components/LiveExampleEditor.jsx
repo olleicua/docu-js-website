@@ -7,13 +7,20 @@ function LiveExampleEditor({ onUpdate, code, ...attributes }) {
     </pre>
   );
 
-  const jar = CodeJar($editor, (editor) => {
-    editor.innerHTML = Prism.highlight(
-      editor.textContent,
-      Prism.languages.jsx,
-      'jsx',
-    )
-  });
+  const jar = CodeJar(
+    $editor,
+    (editor) => {
+      editor.innerHTML = Prism.highlight(
+        editor.textContent,
+        Prism.languages.jsx,
+        'jsx',
+      )
+    },
+    {
+      tab: '  ',
+      addClosing: false,
+    }
+  );
   jar.updateCode(code);
   jar.onUpdate(onUpdate);
 
