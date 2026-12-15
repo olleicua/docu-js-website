@@ -7,6 +7,8 @@
 html, body {
   font-family: Arial, sans-serif;
   background: #334;
+  margin: 0;
+  padding: 0;
 }
 
 pre {
@@ -18,6 +20,10 @@ button {
   cursor: pointer;
 }
 
+h1:first-child {
+  margin-top: 0;
+}
+
 /* sidebar */
 
 #sidebar {
@@ -25,8 +31,8 @@ button {
   top: 0;
   left: 0;
   bottom: 0;
-  width: 250px;
-  padding: 40px;
+  width: 180px;
+  padding: 20px;
   background: #223;
   color: #bfd;
 }
@@ -61,8 +67,8 @@ button {
 /* content */
 
 #content {
-  margin-left: 250px;
-  padding: 40px;
+  margin-left: 180px;
+  padding: 20px 40px 50px;
   color: #ccc;
 }
 
@@ -105,6 +111,8 @@ button {
   padding-bottom: 2px;
   margin: 0 0 3px 0.5rem;
   font-size: 0.7em;
+  min-width: 2em;
+  text-align: center;
 }
 
 .live-example .editor-tabs button.active {
