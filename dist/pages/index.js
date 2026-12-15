@@ -570,7 +570,7 @@
         const js = compile(currentJSXCode);
         content = '<body><script src="/docu.min.js"><\/script>' + `<script>${js}<\/script></body>`;
       } catch (error) {
-        content = `<body>${error.message}<br />${error.stack}</body>`;
+        content = `<body><pre>${_.escape(error.message)}</pre></body>`;
       }
       $iframe.srcdoc = content;
     }
@@ -588,19 +588,16 @@
       onClick: compileAndRun
     }, "Compile and Run \u25B6")), dv(editorCurrentTab, t => {
       if (t === 'js') {
-        let js;
+        const $code = docu.jsxEntity("code", null);
         try {
-          js = compile(currentJSXCode);
-          js = Prism.highlight(js, Prism.languages.jsx, 'js');
+          $code.innerHTML = Prism.highlight(compile(currentJSXCode), Prism.languages.jsx, 'js');
         } catch (error) {
-          js = `${error.message}\n${error.stack}`;
+          $code.textContent = error.message;
         }
         return docu.jsxEntity("pre", {
           role: "tabpanel",
           class: "editor"
-        }, docu.jsxEntity("code", {
-          innerHTML: js
-        }));
+        }, $code);
       }
       return docu.jsxEntity(LiveExampleEditor, {
         role: "tabpanel",

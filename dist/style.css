@@ -15,11 +15,6 @@ pre {
 }
 
 button {
-  border: 2px solid #ddd;
-  color: #ddd;
-  background: transparent;
-  border-radius: 4px;
-  margin: 0.5em;
   cursor: pointer;
 }
 
@@ -66,11 +61,7 @@ button {
 /* content */
 
 #content {
-  position: fixed;
-  top: 0;
-  left: 250px;
-  right: 0;
-  bottom: 0;
+  margin-left: 250px;
   padding: 40px;
   color: #ccc;
 }
@@ -86,10 +77,6 @@ button {
     "controls iframe"
     "editor iframe";
   gap: 0;
-}
-
-.live-example .vertical-panel {
-  height: 100%;
 }
 
 .live-example .controls {
@@ -110,18 +97,28 @@ button {
 
 .live-example .editor-tabs button {
   display: inline;
+  color: #ddd;
   background: #223;
   border: none;
   border-radius: 0;
   height: 50%;
   padding-bottom: 2px;
   margin: 0 0 3px 0.5rem;
-  font-size: 0.75em;
+  font-size: 0.7em;
 }
 
 .live-example .editor-tabs button.active {
   padding-bottom: 5px;
   margin-bottom: 0;
+}
+
+.live-example .run-button {
+  border: 2px solid #ddd;
+  color: #ddd;
+  background: transparent;
+  border-radius: 4px;
+  margin: 0.5em;
+  font-size: 0.7em;
 }
 
 .live-example .editor {

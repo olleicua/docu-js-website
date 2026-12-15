@@ -24,7 +24,7 @@ function LiveExample({ code, ...attributes }) {
       content = ('<body><script src="/docu.min.js"><\/script>' +
                  `<script>${js}<\/script></body>`);
     } catch (error) {
-      content = `<body>${error.message}<br />${error.stack}</body>`;
+      content = `<body><pre>${_.escape(error.message)}</pre></body>`;
     }
     $iframe.srcdoc = content;
   }
@@ -49,17 +49,18 @@ function LiveExample({ code, ...attributes }) {
       </div>
       {dv(editorCurrentTab, (t) => {
         if (t === 'js') {
-          let js;
+          const $code = <code></code>;
           try {
-            js = compile(currentJSXCode);
-            js = Prism.highlight(js, Prism.languages.jsx, 'js');
+            $code.innerHTML = Prism.highlight(
+              compile(currentJSXCode),
+              Prism.languages.jsx,
+              'js'
+            );
           } catch (error) {
-            js = `${error.message}\n${error.stack}`;
+            $code.textContent = error.message;
           }
           return (
-            <pre role="tabpanel" class="editor">
-              <code innerHTML={js}></code>
-            </pre>
+            <pre role="tabpanel" class="editor">{$code}</pre>
           );
         }
         return (

@@ -1,10 +1,11 @@
 - [ ] add styling
   - [x] basic
-  - [ ] style the widget
+  - [x] style the widget
   - [ ] mobile
-- [ ] build demo widget
+- [x] build demo widget
   - [x] basic functionality
-  - [ ] view compiled source in a tab
+  - [x] view compiled source in a tab
+- [ ] consider adding css tab
 - [ ] add basic demo to about page
   - [ ] use a better example
 - [ ] add description of what docu is to the home page
