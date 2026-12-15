@@ -2,7 +2,9 @@ import LiveExample from '../../components/LiveExample';
 
 const demoCode = ("const $output = <p></p>;\n" +
                   "const $button = (\n" +
-                  "  <button onClick={() => $output.textContent += 'click! '}>\n" +
+                  "  <button onClick={() => {\n" +
+                  "    $output.textContent += 'click! '}\n" +
+                  "  }>\n" +
                   "    click me\n" +
                   "  </button>\n" +
                   ");\n" +

@@ -9,6 +9,20 @@ html, body {
   background: #334;
 }
 
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+button {
+  border: 2px solid #ddd;
+  color: #ddd;
+  background: transparent;
+  border-radius: 4px;
+  margin: 0.5em;
+  cursor: pointer;
+}
+
 /* sidebar */
 
 #sidebar {
@@ -71,11 +85,43 @@ html, body {
   grid-template-areas:
     "controls iframe"
     "editor iframe";
-  gap: 20px;
+  gap: 0;
 }
 
 .live-example .vertical-panel {
   height: 100%;
+}
+
+.live-example .controls {
+  grid-area: controls;
+  text-align: justify;
+  text-align-last: justify;
+}
+
+.live-example .controls > * {
+  display: inline-block;
+  text-align: left;
+  text-align-last: auto;
+}
+
+.live-example .editor-tabs {
+  vertical-align: bottom;
+}
+
+.live-example .editor-tabs button {
+  display: inline;
+  background: #223;
+  border: none;
+  border-radius: 0;
+  height: 50%;
+  padding-bottom: 2px;
+  margin: 0 0 3px 0.5rem;
+  font-size: 0.75em;
+}
+
+.live-example .editor-tabs button.active {
+  padding-bottom: 5px;
+  margin-bottom: 0;
 }
 
 .live-example .editor {
@@ -83,10 +129,6 @@ html, body {
   margin: 0;
   padding: 10px;
   background: #223;
-}
-
-.live-example .controls {
-  grid-area: controls;
 }
 
 .live-example iframe {

@@ -1,46 +1,76 @@
+import Tabs from './Tabs';
 import LiveExampleEditor from './LiveExampleEditor';
 import babelConfig from '../node_modules/docu/babel.config.json';
+
+const { dynamicValue: dv, State } = window.docu;
 
 const babelPlugins = babelConfig.plugins.map((p) => {
   const [name, opts] = Array.isArray(p) ? p : [p];
   return [name.replace(/^@babel\/plugin-/, ''), opts];
 });
 
-
-function compileJSXCode(source) {
+function compile(source) {
   return Babel.transform(source, { plugins: babelPlugins }).code;
 }
 
 function LiveExample({ code, ...attributes }) {
   const $iframe = <iframe></iframe>;
+  let currentJSXCode = code;
 
-  let currentCode = code;
+  function compileAndRun() {
+    let content;
+    try {
+      const js = compile(currentJSXCode);
+      content = ('<body><script src="/docu.min.js"><\/script>' +
+                 `<script>${js}<\/script></body>`);
+    } catch (error) {
+      content = `<body>${error.message}<br />${error.stack}</body>`;
+    }
+    $iframe.srcdoc = content;
+  }
+
+  const editorCurrentTab = new State('jsx');
 
   return (
     <div class="live-example" {...attributes}>
       <div class="controls">
+        <Tabs
+          class="editor-tabs"
+          options={['jsx', 'js']}
+          state={editorCurrentTab}
+        />
+        {' '}
         <button
           class="run-button"
-          onClick={() => {
-            let content;
-            try {
-              const compiledJSCode = compileJSXCode(currentCode);
-              content = ('<body><script src="/docu.min.js"><\/script>' +
-                         `<script>${compiledJSCode}<\/script></body>`);
-            } catch (err) {
-              content = `<body>${err}</body>`;
-            }
-            $iframe.srcdoc = content;
-          }}
+          onClick={compileAndRun}
         >
           Compile and Run ▶
         </button>
       </div>
-      <LiveExampleEditor
-        class="editor"
-        code={currentCode}
-        onUpdate={(code) => currentCode = code}
-      />
+      {dv(editorCurrentTab, (t) => {
+        if (t === 'js') {
+          let js;
+          try {
+            js = compile(currentJSXCode);
+            js = Prism.highlight(js, Prism.languages.jsx, 'js');
+          } catch (error) {
+            js = `${error.message}\n${error.stack}`;
+          }
+          return (
+            <pre role="tabpanel" class="editor">
+              <code innerHTML={js}></code>
+            </pre>
+          );
+        }
+        return (
+          <LiveExampleEditor
+            role="tabpanel"
+            class="editor"
+            code={currentJSXCode}
+            onUpdate={(code) => currentJSXCode = code}
+          />
+        );
+      })}
       {$iframe}
     </div>
   );

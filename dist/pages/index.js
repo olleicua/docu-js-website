@@ -11,6 +11,29 @@
     }, _extends.apply(null, arguments);
   }
 
+  const {
+    dynamicValue: dv$1
+  } = window.docu;
+  function Tabs({
+    options,
+    state,
+    ...attributes
+  }) {
+    return (
+      // TODO: add aria attributes
+      docu.jsxEntity("div", _extends({
+        role: "tablist"
+      }, attributes), options.map(opt => {
+        return docu.jsxEntity("button", {
+          role: "tab",
+          type: "button",
+          class: dv$1(state, t => t === opt ? 'active' : ''),
+          onClick: () => state.set(opt)
+        }, opt);
+      }))
+    );
+  }
+
   // src/codejar.ts
   function CodeJar(editor, highlight, opt = {}) {
   	const options = {
@@ -522,11 +545,15 @@
   	plugins: plugins
   };
 
+  const {
+    dynamicValue: dv,
+    State
+  } = window.docu;
   const babelPlugins = babelConfig.plugins.map(p => {
     const [name, opts] = Array.isArray(p) ? p : [p];
     return [name.replace(/^@babel\/plugin-/, ''), opts];
   });
-  function compileJSXCode(source) {
+  function compile(source) {
     return Babel.transform(source, {
       plugins: babelPlugins
     }).code;
@@ -536,31 +563,55 @@
     ...attributes
   }) {
     const $iframe = docu.jsxEntity("iframe", null);
-    let currentCode = code;
+    let currentJSXCode = code;
+    function compileAndRun() {
+      let content;
+      try {
+        const js = compile(currentJSXCode);
+        content = '<body><script src="/docu.min.js"><\/script>' + `<script>${js}<\/script></body>`;
+      } catch (error) {
+        content = `<body>${error.message}<br />${error.stack}</body>`;
+      }
+      $iframe.srcdoc = content;
+    }
+    const editorCurrentTab = new State('jsx');
     return docu.jsxEntity("div", _extends({
       class: "live-example"
     }, attributes), docu.jsxEntity("div", {
       class: "controls"
-    }, docu.jsxEntity("button", {
+    }, docu.jsxEntity(Tabs, {
+      class: "editor-tabs",
+      options: ['jsx', 'js'],
+      state: editorCurrentTab
+    }), ' ', docu.jsxEntity("button", {
       class: "run-button",
-      onClick: () => {
-        let content;
+      onClick: compileAndRun
+    }, "Compile and Run \u25B6")), dv(editorCurrentTab, t => {
+      if (t === 'js') {
+        let js;
         try {
-          const compiledJSCode = compileJSXCode(currentCode);
-          content = '<body><script src="/docu.min.js"><\/script>' + `<script>${compiledJSCode}<\/script></body>`;
-        } catch (err) {
-          content = `<body>${err}</body>`;
+          js = compile(currentJSXCode);
+          js = Prism.highlight(js, Prism.languages.jsx, 'js');
+        } catch (error) {
+          js = `${error.message}\n${error.stack}`;
         }
-        $iframe.srcdoc = content;
+        return docu.jsxEntity("pre", {
+          role: "tabpanel",
+          class: "editor"
+        }, docu.jsxEntity("code", {
+          innerHTML: js
+        }));
       }
-    }, "Compile and Run \u25B6")), docu.jsxEntity(LiveExampleEditor, {
-      class: "editor",
-      code: currentCode,
-      onUpdate: code => currentCode = code
+      return docu.jsxEntity(LiveExampleEditor, {
+        role: "tabpanel",
+        class: "editor",
+        code: currentJSXCode,
+        onUpdate: code => currentJSXCode = code
+      });
     }), $iframe);
   }
 
-  const demoCode = "const $output = <p></p>;\n" + "const $button = (\n" + "  <button onClick={() => $output.textContent += 'click! '}>\n" + "    click me\n" + "  </button>\n" + ");\n" + "docu.append(document.body, $button);\n" + "docu.append(document.body, $output);";
+  const demoCode = "const $output = <p></p>;\n" + "const $button = (\n" + "  <button onClick={() => {\n" + "    $output.textContent += 'click! '}\n" + "  }>\n" + "    click me\n" + "  </button>\n" + ");\n" + "docu.append(document.body, $button);\n" + "docu.append(document.body, $output);";
   const Page = {
     buildContent() {
       return docu.jsxEntity(docu.DocuFragment, null, docu.jsxEntity("h1", null, "React syntax without React complexity"), docu.jsxEntity(LiveExample, {
